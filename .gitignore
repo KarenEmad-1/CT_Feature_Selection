@@ -1,0 +1,13 @@
+# Data (public UCI dataset; download separately, see README)
+slice_localization_data.xlsx
+data/
+
+# Python
+__pycache__/
+*.pyc
+
+# Local tool settings
+.claude/
+
+# Office lock files
+~$*

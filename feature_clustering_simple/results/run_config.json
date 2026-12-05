@@ -1,0 +1,19 @@
+{
+  "seed": 42,
+  "K_grid": [
+    5,
+    8,
+    10,
+    15,
+    20,
+    24,
+    30,
+    40,
+    65,
+    107,
+    160
+  ],
+  "linkage": "average",
+  "similarity": "abs Spearman (sentinel kept as lowest rank)",
+  "representative": "max abs Spearman with target"
+}

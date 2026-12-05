@@ -1,0 +1,96 @@
+[10:21:57] Dropped 63 exact duplicate rows
+[10:21:58] fold 0: 379 surviving columns; dropped [59, 69, 179, 189, 351]
+[10:21:58]   [fold0] variance           0.0s  n_valid=None
+[10:21:58]   [fold0] f_test             0.1s  n_valid=None
+[10:21:59]   [fold0] spearman           0.5s  n_valid=None
+[10:22:05]   [fold0] mutual_info        6.8s  n_valid=None
+[10:22:06]   [fold0] corr_filter        0.1s  n_valid=None
+[10:22:07]   [fold0] rfe_ridge          1.0s  n_valid=None
+[10:22:24]   [fold0] sfs_ridge         17.7s  n_valid=40
+[10:22:26]   [fold0] lasso_path         2.1s  n_valid=377
+[10:22:33]   [fold0] elastic_net        7.1s  n_valid=202
+[10:22:36]   [fold0] rf_impurity        2.6s  n_valid=None
+[10:22:57]   [fold0] rf_permutation    21.3s  n_valid=None
+[10:22:58] fold 1: 379 surviving columns; dropped [59, 69, 179, 189, 351]
+[10:22:58]   [fold1] variance           0.0s  n_valid=None
+[10:22:58]   [fold1] f_test             0.0s  n_valid=None
+[10:22:59]   [fold1] spearman           0.5s  n_valid=None
+[10:23:05]   [fold1] mutual_info        6.9s  n_valid=None
+[10:23:06]   [fold1] corr_filter        0.1s  n_valid=None
+[10:23:07]   [fold1] rfe_ridge          0.9s  n_valid=None
+[10:23:24]   [fold1] sfs_ridge         17.7s  n_valid=40
+[10:23:26]   [fold1] lasso_path         2.0s  n_valid=377
+[10:23:38]   [fold1] elastic_net       11.9s  n_valid=256
+[10:23:41]   [fold1] rf_impurity        2.5s  n_valid=None
+[10:23:55]   [fold1] rf_permutation    14.1s  n_valid=None
+[10:23:55] fold 2: 379 surviving columns; dropped [59, 69, 179, 189, 351]
+[10:23:55]   [fold2] variance           0.0s  n_valid=None
+[10:23:55]   [fold2] f_test             0.0s  n_valid=None
+[10:23:56]   [fold2] spearman           0.5s  n_valid=None
+[10:24:03]   [fold2] mutual_info        7.2s  n_valid=None
+[10:24:03]   [fold2] corr_filter        0.1s  n_valid=None
+[10:24:05]   [fold2] rfe_ridge          1.3s  n_valid=None
+[10:24:27]   [fold2] sfs_ridge         22.5s  n_valid=40
+[10:24:30]   [fold2] lasso_path         2.4s  n_valid=352
+[10:24:40]   [fold2] elastic_net       10.1s  n_valid=227
+[10:24:42]   [fold2] rf_impurity        2.7s  n_valid=None
+[10:24:56]   [fold2] rf_permutation    13.9s  n_valid=None
+[10:24:57] fold 3: 378 surviving columns; dropped [59, 69, 179, 189, 279, 351]
+[10:24:57]   [fold3] variance           0.0s  n_valid=None
+[10:24:57]   [fold3] f_test             0.0s  n_valid=None
+[10:24:57]   [fold3] spearman           0.5s  n_valid=None
+[10:25:04]   [fold3] mutual_info        6.6s  n_valid=None
+[10:25:04]   [fold3] corr_filter        0.1s  n_valid=None
+[10:25:05]   [fold3] rfe_ridge          1.1s  n_valid=None
+[10:25:25]   [fold3] sfs_ridge         19.8s  n_valid=40
+[10:25:27]   [fold3] lasso_path         2.3s  n_valid=375
+[10:25:39]   [fold3] elastic_net       11.4s  n_valid=263
+[10:25:41]   [fold3] rf_impurity        2.2s  n_valid=None
+[10:25:53]   [fold3] rf_permutation    12.5s  n_valid=None
+[10:25:54] fold 4: 379 surviving columns; dropped [59, 69, 179, 189, 351]
+[10:25:54]   [fold4] variance           0.0s  n_valid=None
+[10:25:54]   [fold4] f_test             0.0s  n_valid=None
+[10:25:54]   [fold4] spearman           0.5s  n_valid=None
+[10:26:01]   [fold4] mutual_info        6.4s  n_valid=None
+[10:26:01]   [fold4] corr_filter        0.1s  n_valid=None
+[10:26:02]   [fold4] rfe_ridge          1.0s  n_valid=None
+[10:26:19]   [fold4] sfs_ridge         17.6s  n_valid=40
+[10:26:21]   [fold4] lasso_path         1.7s  n_valid=308
+[10:26:28]   [fold4] elastic_net        7.2s  n_valid=206
+[10:26:31]   [fold4] rf_impurity        2.4s  n_valid=None
+[10:26:44]   [fold4] rf_permutation    13.2s  n_valid=None
+[10:26:44] fold reproducibility: {'match': 320}
+[10:26:44]   [final_dev] variance           0.0s  n_valid=None
+[10:26:44]   [final_dev] f_test             0.0s  n_valid=None
+[10:26:45]   [final_dev] spearman           0.6s  n_valid=None
+[10:26:52]   [final_dev] mutual_info        6.8s  n_valid=None
+[10:26:52]   [final_dev] corr_filter        0.1s  n_valid=None
+[10:26:53]   [final_dev] rfe_ridge          1.2s  n_valid=None
+[10:27:11]   [final_dev] sfs_ridge         17.9s  n_valid=40
+[10:27:14]   [final_dev] lasso_path         2.8s  n_valid=378
+[10:27:22]   [final_dev] elastic_net        8.0s  n_valid=227
+[10:27:24]   [final_dev] rf_impurity        2.3s  n_valid=None
+[10:27:38]   [final_dev] rf_permutation    13.4s  n_valid=None
+[10:27:44]   verify hgb/mutual_info/160: reported 6.037354 recomputed 6.037354
+[10:27:51]   verify hgb/lasso_path/160: reported 5.730971 recomputed 5.730971
+[10:27:58]   verify hgb/variance/160: reported 5.694145 recomputed 5.694145
+[10:28:05]   verify hgb/elastic_net/160: reported 5.532306 recomputed 5.532306
+[10:28:11]   verify hgb/rfe_ridge/160: reported 5.050006 recomputed 5.050006
+[10:28:18]   verify hgb/rf_permutation/160: reported 5.320583 recomputed 5.320583
+[10:28:24]   verify hgb/rf_impurity/160: reported 5.632029 recomputed 5.632029
+[10:28:30]   verify hgb/corr_filter/160: reported 6.173710 recomputed 6.173710
+[10:28:37]   verify hgb/spearman/160: reported 5.688166 recomputed 5.688166
+[10:28:43]   verify hgb/f_test/160: reported 5.775745 recomputed 5.775745
+[10:28:43]   verify ridge/lasso_path/80: reported 9.056718 recomputed 9.056718
+[10:28:44]   verify ridge/rfe_ridge/160: reported 9.098422 recomputed 9.098422
+[10:28:45]   verify ridge/elastic_net/160: reported 8.935575 recomputed 8.935575
+[10:28:45]   verify ridge/rf_permutation/160: reported 9.554430 recomputed 9.554430
+[10:28:46]   verify ridge/rf_impurity/160: reported 9.481908 recomputed 9.481908
+[10:28:47]   verify ridge/spearman/160: reported 9.649275 recomputed 9.649275
+[10:28:47]   verify ridge/corr_filter/160: reported 9.723060 recomputed 9.723060
+[10:28:48]   verify ridge/f_test/160: reported 9.946105 recomputed 9.946105
+[10:28:49]   verify ridge/mutual_info/160: reported 10.757245 recomputed 10.757245
+[10:28:49]   verify ridge/variance/160: reported 10.904281 recomputed 10.904281
+[10:28:51]   verify hgb/sfs_ridge/40: reported 13.992173 recomputed 13.992173
+[10:28:52]   verify ridge/sfs_ridge/40: reported 14.749937 recomputed 14.749937
+[10:28:52] done -> F:\M.Sc. in Data Science\Second Semester\DS630 - Advanced Bayesian Inference  2026\Ass. - CAT Scan Localization\CT_Feature_Selection\addendum_feature_identification\results

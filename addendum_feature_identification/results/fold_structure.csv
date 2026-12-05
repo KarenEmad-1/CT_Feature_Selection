@@ -1,0 +1,6 @@
+repeat,fold,n_train_rows,n_val_rows,n_train_patients,n_val_patients,n_surviving_columns,dropped_constant_columns
+0,0,34089,9186,60,17,379,value59;value69;value179;value189;value351
+0,1,34958,8317,63,14,379,value59;value69;value179;value189;value351
+0,2,35151,8124,62,15,379,value59;value69;value179;value189;value351
+0,3,34129,9146,63,14,378,value59;value69;value179;value189;value279;value351
+0,4,34773,8502,60,17,379,value59;value69;value179;value189;value351

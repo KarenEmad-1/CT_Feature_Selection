@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concepts Guide — Simple Feature Clustering for CT Slice Localization</title>
+<style>
+  :root {
+    --ink: #0F1B2D; --paper: #F4F3EE; --card: #FBFAF6; --rule: #D9D5CA;
+    --soft: #4A5568; --muted: #5B677A; --teal: #0E7C72; --teal-bg: #E0F0EE;
+    --amber: #A65F00; --amber-bg: #FBEBD3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #ECEAE3; --paper: #12161D; --card: #1A2029; --rule: #2C3440;
+      --soft: #B9C0CC; --muted: #98A2B3; --teal: #4FD1C1; --teal-bg: #15302E;
+      --amber: #F2B45C; --amber-bg: #33270F;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font: 17px/1.6 Inter, "Segoe UI", system-ui, -apple-system, sans-serif; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 56px 24px 96px; }
+  header { border-bottom: 3px solid var(--ink); padding-bottom: 24px; margin-bottom: 32px; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); margin: 0 0 8px; }
+  h1 { font-size: 38px; line-height: 1.15; margin: 0 0 12px; }
+  h2 { font-size: 24px; margin: 0; display: flex; align-items: baseline; gap: 12px; }
+  h2 .n { font-size: 15px; font-weight: 700; color: var(--paper); background: var(--teal);
+          border-radius: 999px; min-width: 30px; height: 30px; display: inline-flex;
+          align-items: center; justify-content: center; flex: none; }
+  h3 { font-size: 17px; margin: 0 0 4px; }
+  p { margin: 0 0 12px; }
+  .lede { color: var(--soft); font-size: 18px; margin: 0; }
+  nav { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 20px; margin-bottom: 32px; }
+  nav p { margin: 0 0 6px; font-weight: 600; }
+  nav ol { margin: 0; padding-left: 22px; columns: 2; column-gap: 32px; }
+  nav a { color: var(--teal); text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  section { margin: 0 0 40px; }
+  section > h2 { margin-bottom: 16px; }
+  .concept { background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--teal);
+             border-radius: 10px; padding: 16px 20px; margin-bottom: 12px; }
+  .concept p:last-child { margin-bottom: 0; }
+  .concept .here { color: var(--soft); font-size: 15.5px; }
+  .here b { color: var(--teal); font-weight: 600; }
+  .formula { font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-size: 18px;
+             background: var(--paper); border: 1px solid var(--rule); border-radius: 8px;
+             padding: 10px 14px; margin: 8px 0 10px; overflow-x: auto; white-space: nowrap; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 4px; font-size: 15.5px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); }
+  th { border-bottom: 2px solid var(--ink); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.best td { font-weight: 600; color: var(--teal); }
+  .priority { background: var(--amber-bg); border: 1px solid var(--amber); border-radius: 12px; padding: 20px 24px; }
+  .priority h2 { color: var(--amber); margin-bottom: 12px; }
+  .priority ol { margin: 0; padding-left: 22px; }
+  .priority li { margin-bottom: 6px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+         color: var(--amber); background: var(--amber-bg); border-radius: 4px; padding: 1px 6px; margin-left: 6px; vertical-align: 2px; }
+  footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--rule); padding-top: 16px; }
+  @media (max-width: 640px) { nav ol { columns: 1; } h1 { font-size: 30px; } }
+  @media print { body { background: #fff; } .concept, nav { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Study guide · DS630 · CT slice localization</p>
+  <h1>Concepts behind the simple feature-clustering study</h1>
+  <p class="lede">Compare features with Spearman correlation, group them with average-linkage clustering, replace each group by its average, drop the small groups. These are the ideas you need to explain each step.</p>
+</header>
+
+<nav>
+  <p>Contents</p>
+  <ol>
+    <li><a href="#data">The data</a></li>
+    <li><a href="#similarity">Measuring similarity</a></li>
+    <li><a href="#clustering">Clustering</a></li>
+    <li><a href="#features">Building the new features</a></li>
+    <li><a href="#models">Models</a></li>
+    <li><a href="#evaluation">Evaluation</a></li>
+    <li><a href="#questions">Ideas for questions</a></li>
+    <li><a href="#priority">Where to start</a></li>
+  </ol>
+</nav>
+
+<section id="data">
+  <h2><span class="n">1</span>The data</h2>
+  <div class="concept">
+    <h3>CT slice localization</h3>
+    <p>A regression task: predict where an axial CT slice sits along the body, on a 0–100 scale from head to feet, using features extracted from the image.</p>
+  </div>
+  <div class="concept">
+    <h3>Polar histograms</h3>
+    <p>The 384 features are histogram bins describing the image in polar coordinates: rings from the centre outwards, cut into sectors around the body.</p>
+    <p class="here"><b>Here:</b> value0–239 describe bone, value240–383 describe air. This layout is why the groups line up with rings, and why many bone groups take every 10th feature (0, 10, 20…).</p>
+  </div>
+  <div class="concept">
+    <h3>The −0.25 sentinel</h3>
+    <p>A fixed value marking an empty bin. It is not a real measurement, but because Spearman uses only order, it simply becomes the lowest rank.</p>
+    <p class="here"><b>Here:</b> 5 features are always −0.25 on the development patients and carry no information, so 379 features are clustered, not 384.</p>
+  </div>
+  <div class="concept">
+    <h3>Patient-grouped data</h3>
+    <p>Each patient contributes many slices, and slices from the same patient are strongly alike. Treating them as independent would overstate how well a model generalises to new patients.</p>
+  </div>
+</section>
+
+<section id="similarity">
+  <h2><span class="n">2</span>Measuring similarity</h2>
+  <div class="concept">
+    <h3>Pearson correlation</h3>
+    <p>Measures <em>linear</em> association between two variables, from −1 to +1. Sensitive to skew and outliers.</p>
+  </div>
+  <div class="concept">
+    <h3>Spearman's rank correlation (ρ)</h3>
+    <p>Rank each variable, then compute Pearson on the ranks. It measures <em>monotone</em> association (one goes up whenever the other does, not necessarily in a straight line) and is unchanged by any increasing transformation. Tied values receive the average of their ranks.</p>
+    <p class="here"><b>Here:</b> the similarity measure between every pair of features.</p>
+  </div>
+  <div class="concept">
+    <h3>Absolute correlation and distance</h3>
+    <p>A feature that always moves opposite to another (ρ = −0.9) carries the same information as one that moves with it (ρ = +0.9), so the sign is ignored. Clustering needs a distance, so similarity is turned around:</p>
+    <div class="formula">d(i, j) = 1 − |ρ(i, j)|</div>
+    <p>Twins have distance 0; unrelated features have distance close to 1.</p>
+  </div>
+</section>
+
+<section id="clustering">
+  <h2><span class="n">3</span>Clustering</h2>
+  <div class="concept">
+    <h3>Hierarchical agglomerative clustering</h3>
+    <p>Start with every feature as its own group. At each step merge the two closest groups. Repeat until one group remains. No random start, so the result is deterministic.</p>
+  </div>
+  <div class="concept">
+    <h3>Linkage: how far apart are two groups?</h3>
+    <table>
+      <tr><th>Linkage</th><th>Distance between groups A and B</th><th>Behaviour</th></tr>
+      <tr><td>Single</td><td>closest pair</td><td>long chains</td></tr>
+      <tr><td>Complete</td><td>farthest pair</td><td>tight, similar-size groups</td></tr>
+      <tr class="best"><td>Average (used)</td><td>mean of all pairs</td><td>a balance of the two</td></tr>
+    </table>
+    <div class="formula">D(A, B) = (1 / |A||B|) · Σ<sub>i∈A</sub> Σ<sub>j∈B</sub> d(i, j)</div>
+  </div>
+  <div class="concept">
+    <h3>Dendrogram and cutting it</h3>
+    <p>The merges form a tree. Cutting the tree so that exactly K groups remain gives the clustering.</p>
+    <p class="here"><b>Here:</b> K = 24, cut with <code>fcluster(Z, 24, criterion="maxclust")</code>.</p>
+  </div>
+  <div class="concept">
+    <h3>Choosing K</h3>
+    <p>Values from 5 to 160 were tried. K = 24 is the smallest number of groups whose cross-validated error matched using all features.</p>
+    <table>
+      <tr><th class="num">Groups (K)</th><th class="num">10</th><th class="num">15</th><th class="num">20</th><th class="num">24</th><th class="num">30</th><th class="num">All 379</th></tr>
+      <tr><td class="num">RMSE (HGB, CV)</td><td class="num">9.59</td><td class="num">8.13</td><td class="num">7.09</td><td class="num"><b>6.77</b></td><td class="num">6.51</td><td class="num">6.93</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="features">
+  <h2><span class="n">4</span>Building the new features</h2>
+  <div class="concept">
+    <h3>Standardisation (z-scores)</h3>
+    <p>Rescale each feature to mean 0 and standard deviation 1, using the training patients only, so no feature dominates an average because of its scale.</p>
+  </div>
+  <div class="concept">
+    <h3>Sign alignment</h3>
+    <p>Because grouping used |ρ|, a group can contain features that move in opposite directions. Each member negatively correlated with the group's reference feature (the member most correlated with slice position) is multiplied by −1 so they do not cancel.</p>
+  </div>
+  <div class="concept">
+    <h3>The cluster average</h3>
+    <div class="formula">x<sub>C</sub> = (1 / |C|) · Σ<sub>j∈C</sub> sign(ρ(j, r)) · z<sub>j</sub></div>
+    <p>Equal weight for every member; one new feature per group.</p>
+  </div>
+  <div class="concept">
+    <h3>Why averaging reduces noise</h3>
+    <p>Think of each member as <em>shared signal + its own noise</em>. Averaging m members keeps the signal and shrinks the noise: if the noise were independent, its variance would fall to σ²/m. It is partly correlated here, so it shrinks less, but it still shrinks.</p>
+    <table>
+      <tr><th>One feature per group (K = 24, HGB)</th><th class="num">RMSE</th></tr>
+      <tr><td>Medoid (most central member)</td><td class="num">10.32</td></tr>
+      <tr><td>Member most correlated with position</td><td class="num">10.44</td></tr>
+      <tr class="best"><td>Average of the group</td><td class="num">6.77</td></tr>
+    </table>
+  </div>
+  <div class="concept">
+    <h3>Medoid / representative feature</h3>
+    <p>The alternative to averaging: keep one real member per group. The medoid is the member with the smallest total distance (highest mean |ρ|) to the others. Easy to interpret, but it throws away what the other members know.</p>
+  </div>
+  <div class="concept">
+    <h3>Feature selection vs feature extraction</h3>
+    <p><b>Selection</b> keeps a subset of the original features (medoids). <b>Extraction</b> builds new features from them (averages, PCA). The final model uses extraction, but each new feature is still a known set of bins, so it stays interpretable.</p>
+  </div>
+  <div class="concept">
+    <h3>Dimensionality reduction and trimming</h3>
+    <p>379 inputs → 24 group averages → 17 after dropping the 7 groups with fewer than 5 members. Those 7 groups hold only 20 features; dropping them changed CV RMSE from 6.77 to 6.73.</p>
+  </div>
+</section>
+
+<section id="models">
+  <h2><span class="n">5</span>Models</h2>
+  <div class="concept">
+    <h3>Ridge regression</h3>
+    <p>Linear regression with an L2 penalty α·Σβ², which shrinks coefficients and handles correlated inputs. α is tuned by inner cross-validation.</p>
+    <p class="here"><b>Here:</b> averages did not help Ridge (13.50 at K = 24 vs 10.38 with all features). A linear model already pools correlated features through its weights, so collapsing them removes freedom it was using.</p>
+  </div>
+  <div class="concept">
+    <h3>Gradient boosting (HGB)</h3>
+    <p>An ensemble of shallow decision trees built one after another, each fitting the errors left by the previous ones. Histogram-based (<code>HistGradientBoostingRegressor</code>): features are binned for speed. Captures non-linear relations and interactions.</p>
+    <p class="here"><b>Here:</b> the final model. Trees split on one feature at a time, so a cleaner, less noisy feature gives better splits.</p>
+  </div>
+</section>
+
+<section id="evaluation">
+  <h2><span class="n">6</span>Evaluation</h2>
+  <div class="concept">
+    <h3>Train / test split by patient</h3>
+    <p>77 development patients for all choices; 20 held-out test patients used once, at the very end, with nothing changed afterwards.</p>
+  </div>
+  <div class="concept">
+    <h3>Grouped k-fold cross-validation</h3>
+    <p>5 folds split by patient, so no patient appears in both training and validation. Measures how well the method generalises to new people, not new slices of known people.</p>
+  </div>
+  <div class="concept">
+    <h3>Data leakage</h3>
+    <p>Using validation or test information while building the model. Prevented here by refitting the standardisation, the correlations, the clustering and the sign alignment inside each fold, on the training patients only.</p>
+  </div>
+  <div class="concept">
+    <h3>Metrics</h3>
+    <div class="formula">RMSE = √( mean (y − ŷ)² ) &nbsp;&nbsp;·&nbsp;&nbsp; MAE = mean |y − ŷ| &nbsp;&nbsp;·&nbsp;&nbsp; R² = 1 − SS<sub>res</sub> / SS<sub>tot</sub></div>
+    <p>RMSE (main metric) punishes large errors more; MAE is the typical error; R² is the share of variation in slice position explained.</p>
+  </div>
+  <div class="concept">
+    <h3>Baselines</h3>
+    <p>All 379 features (the bar to match) and K randomly chosen features (to show the grouping beats chance).</p>
+    <table>
+      <tr><th>Final test (20 new patients)</th><th>Model</th><th class="num">RMSE</th><th class="num">R²</th></tr>
+      <tr class="best"><td>17 cluster averages</td><td>HGB</td><td class="num">4.63</td><td class="num">0.954</td></tr>
+      <tr><td>All 379 features</td><td>HGB</td><td class="num">5.24</td><td class="num">0.941</td></tr>
+      <tr><td>17 cluster averages</td><td>Ridge</td><td class="num">13.68</td><td class="num">0.595</td></tr>
+      <tr><td>All 379 features</td><td>Ridge</td><td class="num">8.93</td><td class="num">0.828</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="questions">
+  <h2><span class="n">7</span>Ideas for questions</h2>
+  <div class="concept">
+    <h3>Bias–variance trade-off</h3>
+    <p>Too few groups mix unrelated bins into one average (bias, lost information). Too many groups bring back noise and redundancy without gain. K = 24 sits where the curve flattens.</p>
+  </div>
+  <div class="concept">
+    <h3>Correlation only sees monotone relations</h3>
+    <p>Two features linked by a U-shape can be redundant yet have ρ ≈ 0, so they will not be grouped. A limitation of any correlation-based clustering.</p>
+  </div>
+  <div class="concept">
+    <h3>Fewer inputs, not fewer measurements</h3>
+    <p>All kept bins still have to be computed for every slice, since each average uses them. The gain is a smaller, cleaner model input and better accuracy, not cheaper feature extraction.</p>
+  </div>
+</section>
+
+<section id="priority">
+  <div class="priority">
+    <h2>Where to start</h2>
+    <p>If time is short, these four come up on the main slides:</p>
+    <ol>
+      <li><b>Spearman correlation</b> and the distance 1 − |ρ|</li>
+      <li><b>Average-linkage</b> hierarchical clustering</li>
+      <li><b>Why averaging reduces noise</b>: the choir beats the soloist</li>
+      <li><b>Grouped cross-validation</b> and data leakage</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  Numbers from <code>feature_clustering_simple/results/</code>: cross-validated RMSE is the mean over 5 patient-grouped folds of the 77 development patients; the final test uses the 20 held-out patients once.
+</footer>
+
+</div>
+</body>
+</html>

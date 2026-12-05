@@ -1,0 +1,12 @@
+{
+  "n_original_features": 384,
+  "dev_constant_columns_dropped": "value59;value69;value179;value189;value351",
+  "n_surviving_dev": 379,
+  "fold_check": {
+    "match": 320
+  },
+  "sfs_k40_equals_ftest_k40_in_every_fold": true,
+  "sfs_k40_equals_ftest_k40_final": true,
+  "f_test_vs_pearson_note": "F-test order equals |Pearson| order (strictly monotone transform)",
+  "final_test_max_abs_rmse_diff": 1.7763568394002505e-15
+}
