@@ -149,7 +149,7 @@
   </div>
   <div class="concept">
     <h3>Choosing K</h3>
-    <p>Values from 5 to 160 were tried. K = 24 is the smallest number of groups whose cross-validated error matched using all features.</p>
+    <p>Values from 5 to 160 were tried. K = 24 is the smallest number of groups whose cross-validated error (RMSE, HGB) matched using all features.</p>
     <table>
       <tr><th class="num">Groups (K)</th><th class="num">10</th><th class="num">15</th><th class="num">20</th><th class="num">24</th><th class="num">30</th><th class="num">All 379</th></tr>
       <tr><td class="num">RMSE (HGB, CV)</td><td class="num">9.59</td><td class="num">8.13</td><td class="num">7.09</td><td class="num"><b>6.77</b></td><td class="num">6.51</td><td class="num">6.93</td></tr>
@@ -192,7 +192,7 @@
   </div>
   <div class="concept">
     <h3>Dimensionality reduction and trimming</h3>
-    <p>379 inputs → 24 group averages → 17 after dropping the 7 groups with fewer than 5 members. Those 7 groups hold only 20 features; dropping them changed CV RMSE from 6.77 to 6.73.</p>
+    <p>379 inputs → 24 group averages → 17 after dropping the 7 groups with fewer than 5 members. Those 7 groups hold only 20 features; dropping them changed CV RMSE (HGB) from 6.77 to 6.73.</p>
   </div>
 </section>
 

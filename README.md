@@ -74,7 +74,7 @@ The study also reports how stable each method's selection is across folds, how m
 3. **Average.** Replace each group by the equal-weight mean of its standardised, sign-aligned members.
 4. **Trim.** Drop the groups with fewer than 5 members, which leaves **17 features**.
 
-Averaging is the key step. With 24 groups, cross-validated RMSE is **6.77** for group averages, against **10.32** for keeping one member (the medoid) per group, and **6.93** for all 379 features.
+Averaging is the key step. With 24 groups, cross-validated RMSE (HGB) is **6.77** for group averages, against **10.32** for keeping one member (the medoid) per group, and **6.93** for all 379 features.
 
 `feature_clustering_simple/concepts_guide.html` is a study guide to every concept the method uses.
 
